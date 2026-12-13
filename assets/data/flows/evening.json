@@ -1,0 +1,5 @@
+{
+  "id": "evening",
+  "title": { "te": "సాయంత్ర పూజ", "en": "Evening Pooja" },
+  "steps": ["ganesha-108", "hanuman-chalisa", "sai-aarti"]
+}

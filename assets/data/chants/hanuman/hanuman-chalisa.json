@@ -1,0 +1,9 @@
+{
+  "id": "hanuman-chalisa",
+  "type": "verses",
+  "title": { "te": "హనుమాన్ చాలీసా", "en": "Hanuman Chalisa" },
+  "lines": [
+    { "te": "[placeholder line 1]", "en": "[placeholder line 1]" },
+    { "te": "[placeholder line 2]", "en": "[placeholder line 2]" }
+  ]
+}

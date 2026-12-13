@@ -1,0 +1,9 @@
+{
+  "id": "guru-pooja",
+  "type": "verses",
+  "title": { "te": "గురు పూజ", "en": "Guru Pooja" },
+  "lines": [
+    { "te": "[placeholder line 1]", "en": "[placeholder line 1]" },
+    { "te": "[placeholder line 2]", "en": "[placeholder line 2]" }
+  ]
+}

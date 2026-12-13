@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ayyappa",
+    "title": { "te": "అయ్యప్ప", "en": "Ayyappa" },
+    "icon": "hill_star",
+    "music": "audio/ayyappa.mp3",
+    "chants": ["ayyappa-108", "sharanu-ghosha"]
+  },
+  {
+    "id": "ganesha",
+    "title": { "te": "గణేశ", "en": "Ganesha" },
+    "icon": "lotus",
+    "music": "audio/ganesha.mp3",
+    "chants": ["ganesha-108"]
+  },
+  {
+    "id": "hanuman",
+    "title": { "te": "హనుమాన్", "en": "Hanuman" },
+    "icon": "flame",
+    "music": "audio/hanuman.mp3",
+    "chants": ["hanuman-chalisa"]
+  },
+  {
+    "id": "shiva",
+    "title": { "te": "శివ", "en": "Shiva" },
+    "icon": "trishul",
+    "music": "audio/shiva.mp3",
+    "chants": ["shiva-108"]
+  },
+  {
+    "id": "saibaba",
+    "title": { "te": "సాయిబాబా", "en": "Saibaba" },
+    "icon": "lamp",
+    "music": "audio/saibaba.mp3",
+    "chants": ["sai-aarti"]
+  },
+  {
+    "id": "isha",
+    "title": { "te": "ఈశా", "en": "Isha" },
+    "icon": "sun",
+    "music": "audio/isha.mp3",
+    "chants": ["guru-pooja"]
+  }
+]

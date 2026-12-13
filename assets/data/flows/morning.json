@@ -1,0 +1,5 @@
+{
+  "id": "morning",
+  "title": { "te": "ఉదయ పూజ", "en": "Morning Pooja" },
+  "steps": ["ganesha-108", "shiva-108", "ayyappa-108", "sharanu-ghosha"]
+}

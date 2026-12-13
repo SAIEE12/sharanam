@@ -1,0 +1,51 @@
+name: devo_app
+description: Offline-first Pooja Chant App for daily morning and evening chanting.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.6.1
+  scrollable_positioned_list: ^0.3.8
+  wakelock_plus: ^1.2.8
+  shared_preferences: ^2.3.3
+  just_audio: ^0.9.42
+  audio_session: ^0.1.21
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/data/flows/
+    - assets/data/practices/
+    - assets/data/chants/ayyappa/
+    - assets/data/chants/ganesha/
+    - assets/data/chants/hanuman/
+    - assets/data/chants/shiva/
+    - assets/data/chants/saibaba/
+    - assets/data/chants/isha/
+    - assets/audio/
+  fonts:
+    - family: NotoSansTelugu
+      fonts:
+        - asset: assets/fonts/NotoSansTelugu-Regular.ttf
+        - asset: assets/fonts/NotoSansTelugu-Bold.ttf
+          weight: 700
+    - family: NotoSerifTelugu
+      fonts:
+        - asset: assets/fonts/NotoSerifTelugu-Regular.ttf
+        - asset: assets/fonts/NotoSerifTelugu-Bold.ttf
+          weight: 700
+    - family: CormorantGaramond
+      fonts:
+        - asset: assets/fonts/CormorantGaramond-Bold.ttf
+          weight: 700
