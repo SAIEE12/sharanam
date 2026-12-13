@@ -141,7 +141,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     final colors = context.appColors;
     final settings = ref.watch(settingsProvider);
     _controller?.updateLanguage(settings.language);
-    final readerState = _controller?.state;
+    final readerState = _controller?.currentState;
 
     return Scaffold(
       body: SafeArea(

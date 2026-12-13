@@ -69,6 +69,8 @@ class ReaderController extends StateNotifier<ReaderState> {
   ChantLanguage _language;
   Timer? _autoTimer;
 
+  ReaderState get currentState => state;
+
   void updateLanguage(ChantLanguage language) {
     _language = language;
   }
