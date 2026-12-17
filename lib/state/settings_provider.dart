@@ -23,17 +23,20 @@ class ResumeData {
 
 class SettingsState {
   const SettingsState({
+    this.appLanguage = AppLanguage.te,
     this.language = ChantLanguage.both,
-    this.themePreference = AppThemePreference.auto,
+    this.themePreference = AppThemePreference.light,
     this.textScale = 1.0,
     this.volume = 0.6,
     this.musicEnabled = true,
     this.musicPerGod = true,
     this.keepAwake = true,
     this.rememberPosition = true,
+    this.autoLock = true,
     this.resume = const ResumeData(),
   });
 
+  final AppLanguage appLanguage;
   final ChantLanguage language;
   final AppThemePreference themePreference;
   final double textScale;
@@ -42,6 +45,7 @@ class SettingsState {
   final bool musicPerGod;
   final bool keepAwake;
   final bool rememberPosition;
+  final bool autoLock;
   final ResumeData resume;
 
   ThemeMode get themeMode {
@@ -56,6 +60,7 @@ class SettingsState {
   }
 
   SettingsState copyWith({
+    AppLanguage? appLanguage,
     ChantLanguage? language,
     AppThemePreference? themePreference,
     double? textScale,
@@ -64,9 +69,11 @@ class SettingsState {
     bool? musicPerGod,
     bool? keepAwake,
     bool? rememberPosition,
+    bool? autoLock,
     ResumeData? resume,
   }) {
     return SettingsState(
+      appLanguage: appLanguage ?? this.appLanguage,
       language: language ?? this.language,
       themePreference: themePreference ?? this.themePreference,
       textScale: textScale ?? this.textScale,
@@ -75,6 +82,7 @@ class SettingsState {
       musicPerGod: musicPerGod ?? this.musicPerGod,
       keepAwake: keepAwake ?? this.keepAwake,
       rememberPosition: rememberPosition ?? this.rememberPosition,
+      autoLock: autoLock ?? this.autoLock,
       resume: resume ?? this.resume,
     );
   }
@@ -87,10 +95,12 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
 
   static SettingsState _loadFromPrefs(SharedPreferences? prefs) {
     if (prefs == null) return const SettingsState();
+    final appLangIdx = prefs.getInt('appLanguage') ?? AppLanguage.te.index;
     final langIdx = prefs.getInt('language') ?? ChantLanguage.both.index;
     final themeIdx =
-        prefs.getInt('themePreference') ?? AppThemePreference.auto.index;
+        prefs.getInt('themePreference') ?? AppThemePreference.light.index;
     return SettingsState(
+      appLanguage: AppLanguage.values[appLangIdx.clamp(0, AppLanguage.values.length - 1)],
       language: ChantLanguage.values[langIdx.clamp(0, ChantLanguage.values.length - 1)],
       themePreference: AppThemePreference
           .values[themeIdx.clamp(0, AppThemePreference.values.length - 1)],
@@ -100,6 +110,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       musicPerGod: prefs.getBool('musicPerGod') ?? true,
       keepAwake: prefs.getBool('keepAwake') ?? true,
       rememberPosition: prefs.getBool('rememberPosition') ?? true,
+      autoLock: prefs.getBool('autoLock') ?? true,
       resume: ResumeData(
         flowId: prefs.getString('resume_flowId'),
         stepIndex: prefs.getInt('resume_stepIndex') ?? 0,
@@ -108,6 +119,16 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
         wordIndex: prefs.getInt('resume_wordIndex') ?? 0,
       ),
     );
+  }
+
+  void setAppLanguage(AppLanguage lang) {
+    state = state.copyWith(appLanguage: lang);
+    _prefs?.setInt('appLanguage', lang.index);
+  }
+
+  void setAutoLock(bool enabled) {
+    state = state.copyWith(autoLock: enabled);
+    _prefs?.setBool('autoLock', enabled);
   }
 
   void setLanguage(ChantLanguage lang) {
