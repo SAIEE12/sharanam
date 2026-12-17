@@ -131,7 +131,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: Image.asset(
-                    'assets/images/ayyappa wallpaper.jpeg',
+                    'assets/images/Fireflycropped1.jpeg',
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => const Center(
                       child: SunIllustration(width: 190, height: 140),
