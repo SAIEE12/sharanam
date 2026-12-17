@@ -7,12 +7,14 @@ import '../../core/theme.dart';
 import '../../models/category.dart';
 import '../../models/flow.dart';
 import '../../state/audio_controller.dart';
+import '../../state/auth_controller.dart';
 import '../../state/flow_controller.dart';
 import '../../state/settings_provider.dart';
 import '../../widgets/ambience_bar.dart';
 import '../../widgets/category_tile.dart';
 import '../../widgets/rise_in.dart';
 import '../../widgets/sun_illustration.dart';
+import '../admin/admin_screen.dart';
 import '../daily_pooja/daily_pooja_screen.dart';
 import '../isha/isha_screen.dart';
 import '../reader/reader_screen.dart';
@@ -103,178 +105,233 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final settings = ref.watch(settingsProvider);
+    final auth = ref.watch(authProvider);
+    final s = AppStrings.of(settings.appLanguage);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final morningCount = _morningFlow?.steps.length ?? 0;
 
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.screenPadding,
-            vertical: 16,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // Header
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.screenPadding,
+                  vertical: 16,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Header
+                    Row(
                       children: [
-                        Text(
-                          AppStrings.greetingTe,
-                          style: TextStyle(
-                            fontFamily: 'NotoSansTelugu',
-                            fontSize: 13,
-                            color: colors.muted,
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                AppStrings.greetingTe,
+                                style: TextStyle(
+                                  fontFamily: 'NotoSansTelugu',
+                                  fontSize: 13,
+                                  height: 1.4,
+                                  color: colors.muted,
+                                ),
+                              ),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text(
+                                  AppStrings.greetingEn,
+                                  maxLines: 1,
+                                  style: Theme.of(context).textTheme.headlineLarge,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        Text(
-                          AppStrings.greetingEn,
-                          style: Theme.of(context).textTheme.headlineLarge,
+                        const SizedBox(width: 8),
+                        _HeaderPillButton(
+                          label: _languageLabel(settings.language),
+                          onTap: () =>
+                              ref.read(settingsProvider.notifier).cycleLanguage(),
+                        ),
+                        const SizedBox(width: 6),
+                        _HeaderIconButton(
+                          icon: isDark
+                              ? Icons.wb_sunny_outlined
+                              : Icons.nightlight_round_outlined,
+                          tooltip: 'Toggle theme',
+                          onTap: () =>
+                              ref.read(settingsProvider.notifier).toggleTheme(),
+                        ),
+                        const SizedBox(width: 6),
+                        if (auth.role == AuthRole.admin) ...[
+                          _HeaderIconButton(
+                            icon: Icons.admin_panel_settings_outlined,
+                            tooltip: s.get('adminPanel'),
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const AdminScreen(),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                        ],
+                        _HeaderIconButton(
+                          icon: Icons.lock_outline,
+                          tooltip: 'Lock',
+                          onTap: () => ref.read(authProvider.notifier).logout(),
+                        ),
+                        const SizedBox(width: 6),
+                        _HeaderIconButton(
+                          icon: Icons.settings_outlined,
+                          tooltip: 'Settings',
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const SettingsScreen(),
+                            ),
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                  _HeaderPillButton(
-                    label: _languageLabel(settings.language),
-                    onTap: () =>
-                        ref.read(settingsProvider.notifier).cycleLanguage(),
-                  ),
-                  const SizedBox(width: 8),
-                  _HeaderIconButton(
-                    icon: isDark
-                        ? Icons.wb_sunny_outlined
-                        : Icons.nightlight_round_outlined,
-                    tooltip: 'Toggle theme',
-                    onTap: () =>
-                        ref.read(settingsProvider.notifier).toggleTheme(),
-                  ),
-                  const SizedBox(width: 8),
-                  _HeaderIconButton(
-                    icon: Icons.settings_outlined,
-                    tooltip: 'Settings',
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+                    const SizedBox(height: AppSpacing.gap),
+
+                    // Hero card (Morning Pooja)
+                    RiseIn(
+                      child: Container(
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: colors.surface,
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.cardRadius),
+                          border: Border.all(color: colors.border),
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const SunIllustration(width: 200, height: 110),
+                            const SizedBox(height: 12),
+                            Text(
+                              AppStrings.morningPoojaTe,
+                              style: TextStyle(
+                                fontFamily: 'NotoSansTelugu',
+                                fontSize: 20,
+                                height: 1.4,
+                                fontWeight: FontWeight.w700,
+                                color: colors.text,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Morning Pooja · $morningCount chants',
+                              style: TextStyle(
+                                fontFamily: 'NotoSansTelugu',
+                                fontSize: 13,
+                                height: 1.4,
+                                color: colors.muted,
+                              ),
+                            ),
+                            const SizedBox(height: 16),
+                            SizedBox(
+                              width: double.infinity,
+                              child: FilledButton(
+                                onPressed: () => _openFlow(_morningFlow),
+                                child: const Text(AppStrings.begin),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.gap),
+                    const SizedBox(height: AppSpacing.gap),
 
-              // Hero card (Morning Pooja)
-              RiseIn(
-                child: Container(
-                  padding: const EdgeInsets.all(20),
-                  decoration: BoxDecoration(
-                    color: colors.surface,
-                    borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-                    border: Border.all(color: colors.border),
-                  ),
-                  child: Column(
-                    children: [
-                      const SunIllustration(width: 200, height: 110),
-                      const SizedBox(height: 12),
-                      Text(
-                        AppStrings.morningPoojaTe,
-                        style: TextStyle(
-                          fontFamily: 'NotoSansTelugu',
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          color: colors.text,
+                    // Evening card
+                    RiseIn(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 14,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.surface,
+                          borderRadius:
+                              BorderRadius.circular(AppSpacing.cardRadius),
+                          border: Border.all(color: colors.border),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.nightlight_round_outlined,
+                              color: colors.icon,
+                              size: 26,
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                AppStrings.eveningPoojaTe,
+                                style: TextStyle(
+                                  fontFamily: 'NotoSansTelugu',
+                                  fontSize: 17,
+                                  height: 1.4,
+                                  fontWeight: FontWeight.w700,
+                                  color: colors.text,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            FilledButton(
+                              onPressed: () => _openFlow(_eveningFlow),
+                              child: const Text(AppStrings.open),
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        'Morning Pooja · $morningCount chants',
-                        style: TextStyle(
-                          fontFamily: 'NotoSansTelugu',
-                          fontSize: 13,
-                          color: colors.muted,
+                    ),
+                    const SizedBox(height: AppSpacing.gap),
+
+                    // 3-column Category Grid using intrinsic-height rows
+                    for (var i = 0; i < _categories.length; i += 3) ...[
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (var col = 0; col < 3; col++) ...[
+                              if (col > 0) const SizedBox(width: 10),
+                              Expanded(
+                                child: i + col < _categories.length
+                                    ? CategoryTile(
+                                        category: _categories[i + col],
+                                        onTap: () =>
+                                            _openCategory(_categories[i + col]),
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          onPressed: () => _openFlow(_morningFlow),
-                          child: const Text(AppStrings.begin),
-                        ),
-                      ),
+                      if (i + 3 < _categories.length)
+                        const SizedBox(height: 10),
                     ],
-                  ),
+                  ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.gap),
+            ),
 
-              // Evening card
-              RiseIn(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 14,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.surface,
-                    borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
-                    border: Border.all(color: colors.border),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.nightlight_round_outlined,
-                        color: colors.icon,
-                        size: 26,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          AppStrings.eveningPoojaTe,
-                          style: TextStyle(
-                            fontFamily: 'NotoSansTelugu',
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            color: colors.text,
-                          ),
-                        ),
-                      ),
-                      FilledButton(
-                        onPressed: () => _openFlow(_eveningFlow),
-                        child: const Text(AppStrings.open),
-                      ),
-                    ],
-                  ),
-                ),
+            // Pinned bottom Ambience pill
+            const Padding(
+              padding: EdgeInsets.fromLTRB(
+                AppSpacing.screenPadding,
+                8,
+                AppSpacing.screenPadding,
+                12,
               ),
-              const SizedBox(height: AppSpacing.gap),
-
-              // 3x2 Category Grid
-              GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: _categories.length,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: AppSpacing.gap,
-                  crossAxisSpacing: AppSpacing.gap,
-                  childAspectRatio: 1.45,
-                ),
-                itemBuilder: (context, index) {
-                  final cat = _categories[index];
-                  return CategoryTile(
-                    category: cat,
-                    onTap: () => _openCategory(cat),
-                  );
-                },
-              ),
-              const SizedBox(height: AppSpacing.gap),
-
-              // Bottom Ambience pill
-              const AmbienceBar(),
-            ],
-          ),
+              child: AmbienceBar(),
+            ),
+          ],
         ),
       ),
     );
