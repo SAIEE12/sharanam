@@ -505,7 +505,7 @@ class _PinDotState extends State<_PinDot> with SingleTickerProviderStateMixin {
         TweenSequenceItem(tween: Tween(begin: 0.6, end: 1.3), weight: 1),
         TweenSequenceItem(tween: Tween(begin: 1.3, end: 1.0), weight: 1),
       ]).animate(
-        CurvedAnimation(parent: _controller, curve: AppMotion.easeOutBack),
+        CurvedAnimation(parent: _controller, curve: AppMotion.defaultCurve),
       );
       _controller.forward(from: 0);
     } else {
