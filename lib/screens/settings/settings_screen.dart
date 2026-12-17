@@ -40,9 +40,11 @@ class SettingsScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Text(
-                  'Settings',
-                  style: Theme.of(context).textTheme.headlineMedium,
+                Expanded(
+                  child: Text(
+                    'Settings',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
                 ),
               ],
             ),
@@ -51,31 +53,28 @@ class SettingsScreen extends ConsumerWidget {
             // Language
             Text('Language', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
-            SegmentedButton<ChantLanguage>(
-              segments: const [
-                ButtonSegment(value: ChantLanguage.te, label: Text('Telugu')),
-                ButtonSegment(value: ChantLanguage.en, label: Text('English')),
-                ButtonSegment(value: ChantLanguage.both, label: Text('Both')),
+            _PillSelector<ChantLanguage>(
+              options: const [
+                (ChantLanguage.te, 'Telugu'),
+                (ChantLanguage.en, 'English'),
+                (ChantLanguage.both, 'Both'),
               ],
-              selected: {settings.language},
-              onSelectionChanged: (s) => notifier.setLanguage(s.first),
+              selected: settings.language,
+              onSelected: notifier.setLanguage,
             ),
             const SizedBox(height: 20),
 
             // Appearance
             Text('Appearance', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
-            SegmentedButton<AppThemePreference>(
-              segments: const [
-                ButtonSegment(
-                    value: AppThemePreference.light, label: Text('Light')),
-                ButtonSegment(
-                    value: AppThemePreference.dark, label: Text('Dark')),
-                ButtonSegment(
-                    value: AppThemePreference.auto, label: Text('Auto')),
+            _PillSelector<AppThemePreference>(
+              options: const [
+                (AppThemePreference.light, 'Light'),
+                (AppThemePreference.dark, 'Dark'),
+                (AppThemePreference.auto, 'Auto'),
               ],
-              selected: {settings.themePreference},
-              onSelectionChanged: (s) => notifier.setThemePreference(s.first),
+              selected: settings.themePreference,
+              onSelected: notifier.setThemePreference,
             ),
             const SizedBox(height: 20),
 
@@ -141,6 +140,69 @@ class SettingsScreen extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _PillSelector<T> extends StatelessWidget {
+  const _PillSelector({
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final List<(T, String)> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.appColors;
+    return Row(
+      children: [
+        for (var i = 0; i < options.length; i++) ...[
+          if (i > 0) const SizedBox(width: 8),
+          Expanded(
+            child: InkWell(
+              onTap: () => onSelected(options[i].$1),
+              borderRadius: BorderRadius.circular(999),
+              child: Container(
+                constraints: const BoxConstraints(
+                  minHeight: AppSpacing.minTapTarget,
+                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: options[i].$1 == selected
+                      ? colors.accent
+                      : colors.surface,
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color: options[i].$1 == selected
+                        ? colors.accent
+                        : colors.border,
+                  ),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    options[i].$2,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: 'NotoSansTelugu',
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: options[i].$1 == selected
+                          ? colors.onAccent
+                          : colors.text,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }
