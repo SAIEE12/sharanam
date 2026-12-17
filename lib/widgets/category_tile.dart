@@ -42,12 +42,14 @@ class CategoryTile extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
         child: Container(
+          constraints: const BoxConstraints(minHeight: 104),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
             border: Border.all(color: colors.border),
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -56,27 +58,27 @@ class CategoryTile extends StatelessWidget {
                 color: colors.icon,
                 size: 26,
               ),
+              const SizedBox(height: 10),
               Column(
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     category.title.te,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: 'NotoSansTelugu',
                       fontSize: 15,
+                      height: 1.4,
                       fontWeight: FontWeight.w700,
                       color: colors.text,
                     ),
                   ),
                   Text(
                     category.title.en,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: 'NotoSansTelugu',
                       fontSize: 12,
+                      height: 1.3,
                       color: colors.muted,
                     ),
                   ),
